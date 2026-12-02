@@ -17,6 +17,7 @@ sdoc-hackathon-bundle.zip
 # must the ShipMail demo data (web/shipmail/data).
 data/*
 !data/corpus
+!data/demo-shipments
 **/_stress_sub.json
 **/stress_report.json
 **/submission.json

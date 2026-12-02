@@ -52,6 +52,9 @@ RUN python scripts/prepare_data.py
 # inbox eventually contains.
 RUN python scripts/precompute_reports.py
 
+# Copy the demo dataset after prepare_data.py (which resets /app/data).
+COPY data/demo-shipments/ /app/data/demo-shipments/
+
 # Materialise the curated multi-shipment demo dataset (SHP-001 … SHP-006).
 # `--spawn` drives the real routes (it starts and stops a private server), so the
 # shipments, document versions and verification results are baked into the same
