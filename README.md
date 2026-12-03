@@ -6,6 +6,8 @@ and the sender gets an answer back, all in one system. It removes the weekly
 grind of hand-checking seven fields between the SI and the BL across hundreds
 of emails, where one missed digit holds a shipment at port.
 
+**Live demo:** [berthside.onrender.com/hub/](https://berthside.onrender.com/hub/)
+
 The rule-based engine achieves a perfect FINAL score of 1.0000 on the official
 local self-evaluation CLI (`score_cli.py`) over the full 520-email dataset, and
 the same 1.0000 holds under six kinds of meaning-preserving noise.
