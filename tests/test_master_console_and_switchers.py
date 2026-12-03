@@ -106,6 +106,20 @@ def test_old_workspace_paths_redirect():
         assert res.headers["location"] == new, old
 
 
+def test_legacy_redirects_preserve_query_string():
+    """Old email links carry search/view parameters; keep them on redirect."""
+    for old, new in [
+        ("/ui/?search=ABC123", "/hub/?search=ABC123"),
+        ("/ui/js/gateway.js?v=2", "/hub/js/gateway.js?v=2"),
+        ("/ui/gateway.html?search=ABC", "/hub/?search=ABC#gateway"),
+        ("/shipmail/?view=shipments", "/desk/?view=shipments"),
+        ("/shipmail/data/emails.json?x=1", "/desk/data/emails.json?x=1"),
+    ]:
+        res = client.get(old, follow_redirects=False)
+        assert res.status_code == 302, old
+        assert res.headers["location"] == new, old
+
+
 def test_root_opens_hub():
     res = client.get("/", follow_redirects=False)
     assert res.status_code in (302, 307)

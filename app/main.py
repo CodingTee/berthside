@@ -155,14 +155,23 @@ class SafeStaticFiles(StaticFiles):
 # The consoles were merged into /hub/ (see web/index.html). The old page URLs
 # are still in bookmarks, so they redirect server-side. A static stub would
 # boot the retired markup, and its poller, before navigating away.
+def _query_suffix(request: Request) -> str:
+    """Preserve query parameters when forwarding a legacy URL."""
+    return f"?{request.url.query}" if request.url.query else ""
+
+
 @app.get("/ui/gateway.html", include_in_schema=False)
-def _legacy_gateway_page():
-    return RedirectResponse(url="/hub/#gateway", status_code=302)
+def _legacy_gateway_page(request: Request):
+    return RedirectResponse(
+        url=f"/hub/{_query_suffix(request)}#gateway", status_code=302
+    )
 
 
 @app.get("/ui/shipments.html", include_in_schema=False)
-def _legacy_shipments_page():
-    return RedirectResponse(url="/hub/#lifecycle", status_code=302)
+def _legacy_shipments_page(request: Request):
+    return RedirectResponse(
+        url=f"/hub/{_query_suffix(request)}#lifecycle", status_code=302
+    )
 
 
 # Old workspace paths (/ui, /shipmail) still appear in bookmarks, emails and
@@ -171,14 +180,18 @@ def _legacy_shipments_page():
 # hash-aware targets.
 @app.get("/ui", include_in_schema=False)
 @app.get("/ui/{rest:path}", include_in_schema=False)
-def _legacy_ui_redirect(rest: str = ""):
-    return RedirectResponse(url=f"/hub/{rest}", status_code=302)
+def _legacy_ui_redirect(request: Request, rest: str = ""):
+    return RedirectResponse(
+        url=f"/hub/{rest}{_query_suffix(request)}", status_code=302
+    )
 
 
 @app.get("/shipmail", include_in_schema=False)
 @app.get("/shipmail/{rest:path}", include_in_schema=False)
-def _legacy_shipmail_redirect(rest: str = ""):
-    return RedirectResponse(url=f"/desk/{rest}", status_code=302)
+def _legacy_shipmail_redirect(request: Request, rest: str = ""):
+    return RedirectResponse(
+        url=f"/desk/{rest}{_query_suffix(request)}", status_code=302
+    )
 
 
 if WEB_DIR.is_dir():
