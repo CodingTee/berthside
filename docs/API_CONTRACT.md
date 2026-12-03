@@ -3,7 +3,7 @@
 Frontend (P1) and AI (P3) build against this document. Field names and status
 values are frozen until after submission; additive changes only.
 
-Base URL (dev): `http://127.0.0.1:8000` · Local UI: `/ui/`
+Base URL (dev): `http://127.0.0.1:8000` · Local UI: `/hub/`
 Interactive docs: `/docs` · All responses: `application/json`
 
 ---

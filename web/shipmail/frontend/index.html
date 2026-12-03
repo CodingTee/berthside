@@ -8,7 +8,7 @@
 <script>
 /* The theme is chosen before first paint so the mail console never flashes the
    wrong surface. ShipMail and the BerthSide console are ONE product family and
-   share ONE mode: `sdoc-theme` is the canonical key every /ui/ page reads and
+   share ONE mode: `sdoc-theme` is the canonical key every /hub/ page reads and
    is therefore read FIRST (a mode changed inside BerthSide while this tab was
    closed must survive); `shipmail-theme` is kept only as this page's mirror and
    as a fallback for a browser that predates the merge. */
@@ -1548,7 +1548,7 @@ td.f small{display:block;font-weight:400;color:var(--muted-2);font-size:9.5px;le
       </button>
       <div class="ws-dropdown" id="wsDropdown" hidden>
         <div class="ws-dropdown-header">Workspaces</div>
-        <a href="/ui/" class="ws-opt">
+        <a href="/hub/" class="ws-opt">
           <div class="ws-opt-icon ent-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
@@ -1557,7 +1557,7 @@ td.f small{display:block;font-weight:400;color:var(--muted-2);font-size:9.5px;le
             <div class="ws-opt-desc">Review Queue · Shipments &amp; Resolution</div>
           </div>
         </a>
-        <a href="/shipmail/" class="ws-opt active">
+        <a href="/desk/" class="ws-opt active">
           <div class="ws-opt-icon mail-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
           </div>
@@ -3018,7 +3018,7 @@ function renderIdle(it){
       <div class="sp-note">This email has not been through BerthSide yet. Processing runs once and the stored result is reused from then on.</div>
       <div class="sp-btns">
         <button class="btn primary" type="button" onclick="runBerthSide(false)">Run BerthSide</button>
-        <a class="btn" href="/ui/#${esc(it.shipment ? '/s/' + it.shipment : it.id)}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:8px 12px">Open Shipment ➔</a>
+        <a class="btn" href="/hub/#${esc(it.shipment ? '/s/' + it.shipment : it.id)}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:8px 12px">Open Shipment ➔</a>
       </div>
       <div class="sp-src" style="margin-top:10px">Nothing is processed automatically: neither opening this message nor reading it ever runs the pipeline.</div>
     </section>`;
@@ -3035,8 +3035,8 @@ function renderVerdict(r){
   sideSub(r.cached ? "Verdict · stored result" : "Verdict · verified");
   const shipCode = r.shipment_key || r.shipment_id || (it && it.shipment) || it.id;
   const shipTarget = (r.shipment_id || (it && it.shipment))
-    ? `/ui/#/s/${encodeURIComponent(r.shipment_id || it.shipment)}`
-    : `/ui/#${esc(it ? it.id : (r.email_id || ''))}`;
+    ? `/hub/#/s/${encodeURIComponent(r.shipment_id || it.shipment)}`
+    : `/hub/#${esc(it ? it.id : (r.email_id || ''))}`;
   const humBadge = (r.decided_by === "human" || r.human_review) ? '<span class="badge human" style="font-size:10px;margin-left:6px">HUMAN REVIEWED</span>' : '';
 
   // 1. Build 7-field comparisons array if not present directly
@@ -3681,7 +3681,7 @@ async function enrich(){
 function curTheme(){ return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
 function applyTheme(t){
   document.documentElement.setAttribute("data-theme", t);
-  /* Write the shared key too, so /ui/ (Review Console, Shipments, Ops), which
+  /* Write the shared key too, so /hub/ (Review Console, Shipments, Ops), which
      only knows `sdoc-theme`, lands in the same mode. A same-value setItem fires
      no storage event, so the two listeners can never ping-pong. */
   try{ localStorage.setItem("shipmail-theme", t); localStorage.setItem("sdoc-theme", t); }catch(_){}

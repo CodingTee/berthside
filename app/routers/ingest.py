@@ -351,7 +351,7 @@ def ingest_email(payload: EmailAnalyzeRequest, db: Session = Depends(get_db)):
 
     Saves incoming email and attachments to the system, runs the verification pipeline,
     records results in the database, and exposes ambiguous/mismatched emails in the
-    Review Desk UI (/ui/).
+    Review Desk UI (/hub/).
     """
     email_id = payload.email_id or f"EXT_{uuid.uuid4().hex[:8].upper()}"
 
@@ -418,7 +418,7 @@ def ingest_email(payload: EmailAnalyzeRequest, db: Session = Depends(get_db)):
     rep.attempts = (rep.attempts or 0) + 1
     db.commit()
 
-    review_desk_url = f"/ui/?search={email_id}"
+    review_desk_url = f"/hub/?search={email_id}"
 
     return _ingest_response(analysis, email_id, persisted=True,
                             review_desk_url=review_desk_url)

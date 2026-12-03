@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232dd4bf'/%3E%3Cstop offset='.52' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-5 9 5v8l-9 5-9-5z'/%3E%3Cpath d='M3 8l9 5 9-5M12 13v8'/%3E%3C/g%3E%3C/svg%3E" data-page-node-id="g8Lb4H4ZcBs3BNHlWmJZ0a">
 <script>
 /* Apply the saved theme before first paint so the page never flashes the wrong mode.
-   Shared key `sdoc-theme` is shared with the ShipMail desk (/shipmail/). */
+   Shared key `sdoc-theme` is shared with the ShipMail desk (/desk/). */
 (function(){try{
   var t=localStorage.getItem("sdoc-theme");
   if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t);
@@ -1417,7 +1417,7 @@ table.list tbody tr.sel .key{color:var(--accent)}
         </button>
         <div class="ws-dropdown" id="wsDropdown" hidden>
           <div class="ws-dropdown-header">Workspaces &amp; Environments</div>
-          <a href="/ui/" class="ws-opt active">
+          <a href="/hub/" class="ws-opt active">
             <div class="ws-opt-icon ent-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
@@ -1427,7 +1427,7 @@ table.list tbody tr.sel .key{color:var(--accent)}
             </div>
             <svg class="ws-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
           </a>
-          <a href="/shipmail/" class="ws-opt">
+          <a href="/desk/" class="ws-opt">
             <div class="ws-opt-icon mail-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
             </div>
@@ -1785,7 +1785,7 @@ table.list tbody tr.sel .key{color:var(--accent)}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" data-page-node-id="ok7ELoHCA9aZ2RtqfcNEkH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="cGvg1ce4eVflxcIP0yceuQ"><path d="M20 6L9 17l-5-5" data-page-node-id="ZGOj9zUsEY5MnyJD6aJkTz"/></svg><span id="toastMsg" data-page-node-id="DVdx6CWuDaRUEY4F9PVQSM"></span></div>
 
-<script src="/ui/js/review.js?v=mail-workspace-5"></script>
+<script src="/hub/js/review.js?v=mail-workspace-5"></script>
 
 <!-- ===================== GATEWAY MODALS ===================== -->
 <!-- Response Disposition Policy modal (opened from the Response Policy kebab) -->
@@ -1950,10 +1950,10 @@ table.list tbody tr.sel .key{color:var(--accent)}
   </div>
 </div>
 
-<script src="/ui/js/gateway.js"></script>
-<script src="/ui/js/lifecycle.js"></script>
-<script src="/ui/js/outstream.js?v=approval-1"></script>
-<script src="/ui/js/review_reply.js?v=approval-1"></script>
+<script src="/hub/js/gateway.js"></script>
+<script src="/hub/js/lifecycle.js"></script>
+<script src="/hub/js/outstream.js?v=approval-1"></script>
+<script src="/hub/js/review_reply.js?v=approval-1"></script>
 
 <!-- Outstream Return Modal (post-classification reply / clarification) -->
 <div class="modal-overlay hidden" id="outReturnModal">

@@ -94,7 +94,7 @@ curl -X POST http://localhost:8000/reviews/email_004 \
 | GET | `/reports/submission/json` | Self-evaluation payload (sample_submission shape) |
 | POST | `/reviews/{email_id}` | Human decision: `CONFIRM` / `CORRECT` / `REJECT` |
 | GET | `/reviews` · `/reviews/{email_id}` | Review history |
-| GET | `/ui/` | Reference client, proves Frontend ↔ Backend |
+| GET | `/hub/` | Reference client, proves Frontend ↔ Backend |
 
 Frozen contract: [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) ·
 Freeze record: [`docs/history/MVP_FREEZE.md`](docs/history/MVP_FREEZE.md) ·

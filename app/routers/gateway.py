@@ -1,4 +1,4 @@
-"""Router for the Enterprise Hub Console (the Gateway tab at /ui/#gateway).
+"""Router for the Enterprise Hub Console (the Gateway tab at /hub/#gateway).
 
 Capabilities:
 1. Ingestion Buffer & Quarantine management (PE binary, double-ext, zip bombs).
@@ -1150,7 +1150,7 @@ def _notice_result_page(result: Dict[str, Any]) -> str:
       </div>
     </div>
     <div style="margin-top:24px;text-align:center;">
-      <a href="/ui/#gateway" class="btn">Return to Master Console</a>
+      <a href="/hub/#gateway" class="btn">Return to Master Console</a>
     </div>
   </div>
 </body>
@@ -1171,7 +1171,7 @@ def send_customer_notice_page(
             content="""<!DOCTYPE html><html><body style="font-family:sans-serif;padding:40px;text-align:center;">
             <h2 style="color:#b91c1c;">Staged Record Not Found</h2>
             <p>Could not locate staged document audit for stage ID: """ + html.escape(stage_id) + """</p>
-            <a href="/ui/#gateway" style="color:#2563eb;">Return to Gateway Console</a></body></html>""",
+            <a href="/hub/#gateway" style="color:#2563eb;">Return to Gateway Console</a></body></html>""",
             status_code=404,
         )
 
@@ -1221,7 +1221,7 @@ def send_customer_notice_page(
         </div>
         <div style="margin-top:10px;display:flex;align-items:center;">
           <button type="submit" class="cta-btn">📤 Confirm & Dispatch Email to Client</button>
-          <a href="/ui/#gateway" class="cancel-btn">Cancel</a>
+          <a href="/hub/#gateway" class="cancel-btn">Cancel</a>
         </div>
       </form>
     </div>
@@ -1276,7 +1276,7 @@ async def send_customer_notice_submit(request: Request, db: Session = Depends(ge
     staged = db.query(StagedEmailRecord).filter_by(stage_id=stage_id).first()
     if not staged:
         return HTMLResponse(
-            content="<h2>Staged Record Not Found</h2><a href='/ui/#gateway'>Return to Gateway Console</a>",
+            content="<h2>Staged Record Not Found</h2><a href='/hub/#gateway'>Return to Gateway Console</a>",
             status_code=404,
         )
     rep = db.query(ReportRecord).filter_by(email_id=f"INGEST-{stage_id}").first()

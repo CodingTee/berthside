@@ -108,8 +108,9 @@ app.include_router(gateway.router)
 
 
 # Frontends served by this single backend (no extra Render service):
-#   /ui/       -> BerthSide Dashboard / Operations Console (existing web app)
-#   /shipmail/ -> ShipMail inbox (simulated mail client) + BerthSide side panel
+#   /hub/  -> BerthSide Dashboard / Operations Console (existing web app)
+#   /desk/ -> ShipMail inbox (simulated mail client) + BerthSide side panel
+# The old /ui/ and /shipmail/ paths redirect here for existing bookmarks.
 WEB_DIR = Path(__file__).resolve().parent.parent / "web" / "hub"
 SHIPMAIL_DIR = Path(__file__).resolve().parent.parent / "web" / "shipmail" / "frontend"
 SHIPMAIL_DATA_DIR = Path(__file__).resolve().parent.parent / "web" / "shipmail" / "data"
@@ -122,7 +123,7 @@ class SafeStaticFiles(StaticFiles):
 
     On Windows, ``os.stat()`` on a path containing ``*`` or ``?`` raises
     ``OSError(WinError 123)`` rather than ``FileNotFoundError``. Starlette only
-    expects the latter, so a request such as ``/shipmail/**`` escaped as an
+    expects the latter, so a request such as ``/desk/**`` escaped as an
     unhandled exception and the user saw a bare "Internal Server Error" over an
     otherwise healthy app. Treating any odd path as "not found" keeps the UI
     reachable no matter what URL a browser, scanner or typo throws at it.
@@ -137,7 +138,7 @@ class SafeStaticFiles(StaticFiles):
     async def get_response(self, path: str, scope):
         """Fall back to the app shell for navigation-style URLs.
 
-        A URL such as ``/shipmail/**`` (a stray ``*``, a bad copy/paste, a
+        A URL such as ``/desk/**`` (a stray ``*``, a bad copy/paste, a
         scanner probe) is clearly meant to be a page, not a file, so serving
         ``index.html`` is far more useful than a JSON 404. Requests for real
         files that are genuinely missing still 404 normally.
@@ -151,41 +152,57 @@ class SafeStaticFiles(StaticFiles):
             raise
 
 
-# The consoles were merged into /ui/ (see web/index.html). The old page URLs
+# The consoles were merged into /hub/ (see web/index.html). The old page URLs
 # are still in bookmarks, so they redirect server-side. A static stub would
 # boot the retired markup, and its poller, before navigating away.
 @app.get("/ui/gateway.html", include_in_schema=False)
 def _legacy_gateway_page():
-    return RedirectResponse(url="/ui/#gateway", status_code=302)
+    return RedirectResponse(url="/hub/#gateway", status_code=302)
 
 
 @app.get("/ui/shipments.html", include_in_schema=False)
 def _legacy_shipments_page():
-    return RedirectResponse(url="/ui/#lifecycle", status_code=302)
+    return RedirectResponse(url="/hub/#lifecycle", status_code=302)
+
+
+# Old workspace paths (/ui, /shipmail) still appear in bookmarks, emails and
+# README links. Forward them to the new paths so nothing breaks. These must be
+# registered AFTER the two specific legacy pages above, which keep their own
+# hash-aware targets.
+@app.get("/ui", include_in_schema=False)
+@app.get("/ui/{rest:path}", include_in_schema=False)
+def _legacy_ui_redirect(rest: str = ""):
+    return RedirectResponse(url=f"/hub/{rest}", status_code=302)
+
+
+@app.get("/shipmail", include_in_schema=False)
+@app.get("/shipmail/{rest:path}", include_in_schema=False)
+def _legacy_shipmail_redirect(rest: str = ""):
+    return RedirectResponse(url=f"/desk/{rest}", status_code=302)
 
 
 if WEB_DIR.is_dir():
     app.mount(
-        "/ui",
+        "/hub",
         SafeStaticFiles(directory=str(WEB_DIR), html=True),
-        name="ui",
+        name="hub",
     )
 
 if SHIPMAIL_DATA_DIR.is_dir():
     # Static demo inbox (emails.json / shipments.json / attachments). Served as
     # plain files: opening the inbox costs no database or pipeline work.
-    # Mounted BEFORE /shipmail so the more specific prefix wins.
+    # Mounted BEFORE /desk so the more specific prefix wins.
     app.mount(
-        "/shipmail/data",
+        "/desk/data",
         SafeStaticFiles(directory=str(SHIPMAIL_DATA_DIR)),
-        name="shipmail-data",
+        name="desk-data",
     )
 
 if SHIPMAIL_DIR.is_dir():
     app.mount(
-        "/shipmail",
+        "/desk",
         SafeStaticFiles(directory=str(SHIPMAIL_DIR), html=True),
-        name="shipmail",
+        name="desk",
     )
 
 
@@ -205,8 +222,8 @@ async def _http_error(request: Request, exc: StarletteHTTPException):
             + "<h1 style=\"color:var(--warn)\">Page not found</h1>"
             + f"<div class=\"body\"><code>{request.url.path}</code> does not exist.</div>"
             + "<div class=\"back-row\">"
-            + "<a class=\"back\" href=\"/shipmail/\">Go to ShipMail</a>"
-            + "<a class=\"back\" href=\"/ui/\">Dashboard</a>"
+            + "<a class=\"back\" href=\"/desk/\">Go to ShipMail</a>"
+            + "<a class=\"back\" href=\"/hub/\">Dashboard</a>"
             + "</div></div>" + RESULT_PAGE_THEME_JS + "</body></html>"
         ),
     )
@@ -515,14 +532,7 @@ async def _gmail_poll_loop() -> None:
 def root():
     from fastapi.responses import RedirectResponse
 
-    return RedirectResponse(url="/shipmail/")
-
-
-@app.get("/desk", include_in_schema=False)
-def desk():
-    from fastapi.responses import RedirectResponse
-
-    return RedirectResponse(url="/shipmail/")
+    return RedirectResponse(url="/hub/")
 
 
 @app.get("/meta", tags=["meta"])
@@ -566,8 +576,8 @@ def meta():
             "GET  /ai/shipments/{shipment_id}/correction-email",
             "POST /ai/ambiguous-interpretation",
             "GET  /health",
-            "GET  /ui/  (P1 frontend: Review Desk)",
-            "GET  /shipmail/  (ShipMail inbox + BerthSide side panel)",
+            "GET  /hub/  (P1 frontend: Review Desk)",
+            "GET  /desk/  (ShipMail inbox + BerthSide side panel)",
             "GET  /api/summary, /api/emails, /api/emails/{id}, "
             "/api/emails/{id}/review, /api/review-queue, "
             "/api/attachments/{path}",

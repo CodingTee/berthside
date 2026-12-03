@@ -104,7 +104,7 @@ section h3{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(
   </header>
   <div class="head-row">
     <div style="color:var(--muted);font-size:12.5px">Every email the engine escalated, bucketed so a human clears one pile at a time.</div>
-    <a class="back" href="/ui/">← Back to Review Console</a>
+    <a class="back" href="/hub/">← Back to Review Console</a>
   </div>
   <div class="kpis" id="kpis"></div>
   <div id="queue"><div class="empty"><span class="spin"></span> &nbsp;Loading review queue…</div></div>
@@ -175,7 +175,7 @@ async function openDetail(id){
       <table class="cmp"><thead><tr><th>Field</th><th>Shipping Instruction</th><th>Draft Bill of Lading</th><th>Verdict</th></tr></thead><tbody>${rows}</tbody></table></section>`;
   }
   const reason = r.status==="NEEDS_REVIEW"
-    ? `<div class="reason-box"><b>Escalation reason:</b> ${esc(r.review_reason||"-")}. The engine could not decide automatically: review and confirm or override in the <a href="/ui/#${esc(id)}" style="color:var(--accent)">Review Console</a>.</div>`
+    ? `<div class="reason-box"><b>Escalation reason:</b> ${esc(r.review_reason||"-")}. The engine could not decide automatically: review and confirm or override in the <a href="/hub/#${esc(id)}" style="color:var(--accent)">Review Console</a>.</div>`
     : "";
   $("#detailHost").innerHTML = `
     <div class="detail" style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;margin-top:8px;overflow:hidden">

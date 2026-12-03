@@ -48,7 +48,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-1. Open the hub at `http://localhost:8000/ui/` and go to **Secure and
+1. Open the hub at `http://localhost:8000/hub/` and go to **Secure and
    Gateway**. The Source Trust Matrix lists every sender allowed into the
    pipeline.
 2. **Register the mailbox you will send from**: add it in the console, or set
@@ -66,7 +66,7 @@ uvicorn app.main:app --reload --port 8000
    or a rejection letter for mismatches. Without SMTP/Resend/Gmail credentials
    the delivery is recorded as `SIMULATED`, never faked as sent, and every
    dispatch lands in the audit history.
-6. For the personal side, open **ShipMail** at `http://localhost:8000/shipmail/`,
+6. For the personal side, open **ShipMail** at `http://localhost:8000/desk/`,
    log in with Google OAuth, and read the same threads, attachments and
    verdicts from your own inbox.
 
@@ -149,7 +149,7 @@ escalated to a human with the transcription attached, never silently compared.
 
 ```
    +---------------------------+         +------------------------------------+
-   |  ShipMail   /shipmail/    |         |  Centralized hub   /ui/            |
+   |  ShipMail   /desk/        |         |  Centralized hub   /hub/           |
    |  OAuth inbox · compose    | <-----> |  Gateway · Review&Reply ·          |
    |  threads · attachments    | switcher|  Shipment Lifecycle                |
    +-------------+-------------+         +-----------------+------------------+
@@ -179,10 +179,10 @@ Three clean layers:
 BerthSide ships as two systems behind a single workspace switcher, both served
 by the same backend:
 
-* **ShipMail (`/shipmail/`)**: the personal side. A real email client with
+* **ShipMail (`/desk/`)**: the personal side. A real email client with
   single-point OAuth login (Gmail, plus Outlook via PKCE): real message
   threads, real attachments, filters by verdict and attachment type, compose.
-* **Centralized hub (`/ui/`)**: the operations side, with three consoles:
+* **Centralized hub (`/hub/`)**: the operations side, with three consoles:
   * Secure and Gateway: source trust matrix, per-source ingestion policy,
     security gate, simulate-drop scenarios.
   * Review and Reply (unified): triage, reply queue, failed queue, history,
@@ -231,8 +231,8 @@ pip install -r requirements.txt
 
 # 3. run the server
 uvicorn app.main:app --reload --port 8000
-# ShipMail:  http://localhost:8000/shipmail/
-# Hub:       http://localhost:8000/ui/
+# ShipMail:  http://localhost:8000/desk/
+# Hub:       http://localhost:8000/hub/
 # API docs:  http://localhost:8000/docs
 ```
 

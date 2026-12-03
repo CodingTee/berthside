@@ -149,7 +149,7 @@ RESULT_PAGE_MARK = (
 )
 
 RESULT_PAGE_BACK = (
-    "<a class=\"back\" href=\"/shipmail/\">"
+    "<a class=\"back\" href=\"/desk/\">"
     "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" "
     "stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">"
     "<path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-3\"/></svg>"
